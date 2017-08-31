@@ -1,0 +1,3 @@
+The Mac OS X is a friend OS to OpenCL user. But they had customized a lot of things, including the driver from Intel or others. We had found some inconsistent behaviors on Mac OS X:
+
+* work group: If you use Windows or Linux, you can use work group in CPU device. But it is not true in Mac OS X. If you run a program with work group in CPU device, you may meet INVALID_WORK_GROUP_SIZE error. We had found [the following link](https://github.com/clMathLibraries/clBLAS/issues/60#issuecomment-72082840) which explains it. The Mac OS X customized this and limit the work group size to 1 when it found the kernel code contains work group APIs.
